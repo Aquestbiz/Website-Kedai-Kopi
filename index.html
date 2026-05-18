@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedai Kopi - Modern Glam Coffee Experience</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dusty: {
+                            50: '#f4f7f9',
+                            100: '#e8eef3',
+                            200: '#d5e0eb',
+                            300: '#b7ccd3',
+                            400: '#8fa9c4',
+                            500: '#5c7894', // Base Dusty Blue
+                            600: '#4a627a',
+                            700: '#3d536b',
+                            800: '#2c3b4e',
+                            900: '#1e2836',
+                        },
+                        glam: {
+                            gold: '#dfc49c', // Elegant Champagne Gold
+                            goldlight: '#f5e6d3',
+                            golddark: '#bfa075',
+                            dark: '#111822'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Style Override & Animations -->
+    <style>
+        .glam-glow:hover {
+            box-shadow: 0 0 20px rgba(223, 196, 156, 0.45);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(223, 196, 156, 0.3);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e2836;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5c7894;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dfc49c;
+        }
+        /* Animation delays */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-dusty-900 text-slate-100 font-sans overflow-x-hidden selection:bg-glam-gold selection:text-dusty-900">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-dusty-900/80 border-b border-glam-gold/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full border border-glam-gold flex items-center justify-center bg-dusty-800 transition-transform duration-300 group-hover:rotate-12">
+                    <i class="fa-solid fa-mug-hot text-glam-gold text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-xl font-bold tracking-wider text-glow text-glam-gold group-hover:text-glam-goldlight transition-colors">KEDAI KOPI</span>
+                    <span class="text-[9px] uppercase tracking-widest text-dusty-300">Tasikmalaya</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <div class="hidden md:flex items-center space-x-8 font-medium text-sm tracking-wide text-dusty-200">
+                <a href="#hero" class="hover:text-glam-gold transition-colors duration-200">Home</a>
+                <a href="#about" class="hover:text-glam-gold transition-colors duration-200">Tentang Kami</a>
+                <a href="#menu" class="hover:text-glam-gold transition-colors duration-200">Menu Pilihan</a>
+                <a href="#stats" class="hover:text-glam-gold transition-colors duration-200">Performa</a>
+                <a href="#testimonial" class="hover:text-glam-gold transition-colors duration-200">Ulasan</a>
+                <a href="#contact" class="hover:text-glam-gold transition-colors duration-200">Lokasi</a>
+            </div>
+
+            <!-- Header Action Buttons -->
+            <div class="flex items-center space-x-4">
+                <!-- Shopping Cart Icon -->
+                <button onclick="toggleCartDrawer()" class="relative p-2.5 rounded-full bg-dusty-800 hover:bg-dusty-700 text-slate-200 transition-all border border-dusty-700 hover:border-glam-gold/50 flex items-center justify-center">
+                    <i class="fa-solid fa-shopping-bag text-lg"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-glam-gold text-dusty-900 font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-lg animate-pulse">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-200 hover:text-glam-gold focus:outline-none">
+                    <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dusty-900 border-b border-glam-gold/10 px-6 py-4 space-y-4">
+            <a href="#hero" class="block text-slate-200 hover:text-glam-gold font-medium py-1">Home</a>
+            <a href="#about" class="block text-slate-200 hover:text-glam-gold font-medium py-1">Tentang Kami</a>
+            <a href="#menu" class="block text-slate-200 hover:text-glam-gold font-medium py-1">Menu Pilihan</a>
+            <a href="#stats" class="block text-slate-200 hover:text-glam-gold font-medium py-1">Performa</a>
+            <a href="#testimonial" class="block text-slate-200 hover:text-glam-gold font-medium py-1">Ulasan</a>
+            <a href="#contact" class="block text-slate-200 hover:text-glam-gold font-medium py-1">Lokasi</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Parallax Background Cover -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-dusty-950 via-dusty-900/90 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200" 
+                 alt="Premium Coffee Vibe" 
+                 class="w-full h-full object-cover scale-105 transform translate-y-[-2%] transition-transform duration-[10s] hover:scale-100"
+                 id="hero-bg"
+                 onerror="this.src='https://placehold.co/1200x800/1e2836/dfc49c?text=Premium+Kedai+Kopi'">
+        </div>
+
+        <!-- Gold Glitter Accents (Glam Aura) -->
+        <div class="absolute inset-0 z-10 pointer-events-none opacity-40">
+            <div class="absolute top-1/4 left-1/3 w-96 h-96 rounded-full bg-glam-gold/10 blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-dusty-500/20 blur-[100px]"></div>
+        </div>
+
+        <!-- Content Container -->
+        <div class="relative z-20 max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6 text-left">
+                <!-- Glam Label -->
+                <div class="inline-flex items-center space-x-2 bg-glam-gold/10 border border-glam-gold/30 px-4 py-2 rounded-full backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-glam-gold animate-ping"></span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-glam-gold">Eksklusif & Autentik</span>
+                </div>
+                
+                <!-- Main Catchy Title -->
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-white leading-tight">
+                    Cita Rasa Kopi <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-glam-gold via-glam-goldlight to-white">
+                        Modern & Glamour
+                    </span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-dusty-200 max-w-xl font-light leading-relaxed">
+                    Hadir di pusat Kota Tasikmalaya, menyajikan racikan biji kopi terbaik nusantara dan racikan legendaris modern yang memanjakan lidah Anda dalam atmosfer berkelas.
+                </p>
+
+                <!-- Action CTA Buttons -->
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#menu" class="px-8 py-3.5 bg-gradient-to-r from-glam-gold to-glam-golddark text-dusty-950 font-semibold rounded-full hover:scale-105 hover:shadow-lg hover:shadow-glam-gold/20 transition-all duration-300">
+                        Jelajahi Menu Pilihan
+                    </a>
+                    <a href="#about" class="px-8 py-3.5 bg-dusty-800/60 border border-dusty-700 text-white font-medium rounded-full hover:bg-dusty-700/80 hover:border-glam-gold/50 transition-all duration-300 backdrop-blur-md">
+                        Kisah Kami
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Feature Cards -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4 mt-8 lg:mt-0">
+                <div class="p-6 bg-dusty-800/40 border border-dusty-700/60 rounded-2xl backdrop-blur-md hover:border-glam-gold/40 transition-all hover:translate-y-[-5px]">
+                    <i class="fa-solid fa-award text-glam-gold text-2xl mb-4"></i>
+                    <h4 class="font-serif font-semibold text-lg text-white mb-2">Biji Kopi Pilihan</h4>
+                    <p class="text-xs text-dusty-300 leading-relaxed">Dipilih langsung dari petani kopi lokal terbaik nusantara.</p>
+                </div>
+                <div class="p-6 bg-dusty-800/40 border border-dusty-700/60 rounded-2xl backdrop-blur-md hover:border-glam-gold/40 transition-all hover:translate-y-[-5px] mt-6">
+                    <i class="fa-solid fa-mug-hot text-glam-gold text-2xl mb-4"></i>
+                    <h4 class="font-serif font-semibold text-lg text-white mb-2">Rasa Berkelas</h4>
+                    <p class="text-xs text-dusty-300 leading-relaxed">Racikan barista profesional dengan teknik presisi modern.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center space-y-1 opacity-75">
+            <span class="text-[10px] uppercase tracking-widest text-dusty-300">Scroll ke Bawah</span>
+            <div class="w-5 h-10 border-2 border-glam-gold/30 rounded-full p-1 flex justify-center">
+                <div class="w-1 h-2 bg-glam-gold rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative bg-dusty-950">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left Side Image Box with Glam Decor -->
+            <div class="relative reveal">
+                <div class="absolute -top-4 -left-4 w-12 h-12 border-t-2 border-l-2 border-glam-gold"></div>
+                <div class="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-glam-gold"></div>
+                <div class="absolute inset-0 bg-glam-gold/5 rounded-2xl transform rotate-3"></div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-dusty-800">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1000" 
+                         alt="Interior Cafe Mewah" 
+                         class="w-full h-[450px] object-cover hover:scale-105 transition duration-500"
+                         onerror="this.src='https://placehold.co/600x450/1e2836/dfc49c?text=Interior+Kedai+Kopi'">
+                </div>
+            </div>
+
+            <!-- Right Side Story Content -->
+            <div class="space-y-6 reveal">
+                <div class="space-y-2">
+                    <h3 class="text-sm font-semibold text-glam-gold uppercase tracking-widest">Kisah & Visi Kami</h3>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Menyajikan Kemewahan di Setiap Cangkir</h2>
+                </div>
+                
+                <p class="text-dusty-200 leading-relaxed font-light">
+                    Lahir di sudut estetik **Kota Tasikmalaya**, Kedai Kopi didirikan dengan satu filosofi sederhana: *Kopi bukan hanya minuman penahan kantuk, ia adalah gaya hidup, seni rasa, dan momen penghargaan bagi diri Anda.*
+                </p>
+                <p class="text-dusty-300 leading-relaxed font-light text-sm">
+                    Setiap cangkir kopi yang kami sajikan dirancang secara khusus untuk membangkitkan memori indah. Dari aroma Robusta yang tebal, espresso yang intens, hingga paduan es kopi susu modern yang kaya petualangan rasa.
+                </p>
+
+                <div class="grid grid-cols-2 gap-6 pt-4">
+                    <div class="border-l-2 border-glam-gold pl-4">
+                        <span class="block text-3xl font-serif font-bold text-white">100%</span>
+                        <span class="text-xs text-dusty-400 uppercase tracking-wider">Biji Kopi Asli</span>
+                    </div>
+                    <div class="border-l-2 border-glam-gold pl-4">
+                        <span class="block text-3xl font-serif font-bold text-white">Tasikmalaya</span>
+                        <span class="text-xs text-dusty-400 uppercase tracking-wider">Lokasi Outlet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Statistics Section -->
+    <section id="stats" class="py-20 bg-dusty-900 border-t border-b border-glam-gold/10 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-glam-gold/5 to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-sm font-semibold text-glam-gold uppercase tracking-widest">Laporan Kinerja & Kepercayaan</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Grafik Pertumbuhan & Kepuasan</h2>
+                <p class="text-dusty-200 font-light text-sm">
+                    Kami selalu berkomitmen menyajikan kualitas terbaik. Berikut adalah statistik peningkatan penjualan cangkir kopi serta kepuasan pelanggan bulanan kami di Tasikmalaya.
+                </p>
+            </div>
+
+            <!-- Chart Box -->
+            <div class="bg-dusty-950/80 border border-dusty-800 p-6 sm:p-8 rounded-3xl backdrop-blur-md max-w-4xl mx-auto shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-serif font-bold text-xl text-white">Statistik Penjualan 2026 (Kopi/Bulan)</h3>
+                    <span class="text-xs bg-glam-gold/10 border border-glam-gold/30 text-glam-gold px-3 py-1.5 rounded-full font-medium">Tren Positif</span>
+                </div>
+                <div class="w-full h-[320px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu & Catalog Section -->
+    <section id="menu" class="py-24 bg-dusty-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-sm font-semibold text-glam-gold uppercase tracking-widest text-glow">Signature Brews</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Eksplorasi Rasa Premium Kami</h2>
+                <p class="text-dusty-300 font-light text-sm">Pilih dan tambahkan ke keranjang untuk memesan langsung melalui WhatsApp Admin.</p>
+            </div>
+
+            <!-- Dynamic Category Filter Tabs -->
+            <div class="flex justify-center space-x-4 mb-12">
+                <button onclick="filterMenu('all')" id="tab-all" class="px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-glam-gold bg-glam-gold text-dusty-950 transition-all duration-300">Semua</button>
+                <button onclick="filterMenu('signature')" id="tab-signature" class="px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-dusty-800 text-dusty-300 hover:border-glam-gold/50 hover:text-white transition-all duration-300">Signature</button>
+                <button onclick="filterMenu('classic')" id="tab-classic" class="px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-dusty-800 text-dusty-300 hover:border-glam-gold/50 hover:text-white transition-all duration-300">Klasik</button>
+            </div>
+
+            <!-- Catalog Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+                <!-- Javascript will render menu items dynamically here for modularity and easy state-link, fallback structured for safety -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonial" class="py-24 bg-dusty-900 border-t border-b border-glam-gold/10 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-sm font-semibold text-glam-gold uppercase tracking-widest">Ulasan Tamu Istimewa</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Apa Kata Mereka?</h2>
+            </div>
+
+            <!-- Carousel Slider Container -->
+            <div class="relative max-w-4xl mx-auto overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-out" id="testimonial-slider" style="transform: translateX(0%);">
+                    <!-- Testimonial 1 (Requested Initial Data) -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="bg-dusty-950 border border-dusty-800 rounded-3xl p-8 md:p-12 relative flex flex-col justify-between h-full">
+                            <span class="absolute top-6 right-8 text-6xl font-serif text-glam-gold/10 pointer-events-none">“</span>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-1 text-glam-gold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-lg md:text-xl font-serif italic text-white leading-relaxed font-light">
+                                    "Halaman Cafe Nya Sagat mengesankan. Tempat yang sangat elegan untuk menikmati kopi kelas dunia bersama rekan bisnis."
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-4 mt-8 pt-6 border-t border-dusty-800">
+                                <div class="w-12 h-12 rounded-full bg-dusty-700 flex items-center justify-center text-white font-bold font-serif text-lg border border-glam-gold">
+                                    A
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Anggel</h4>
+                                    <span class="text-xs text-dusty-400">Pelanggan Setia • Tasikmalaya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="bg-dusty-950 border border-dusty-800 rounded-3xl p-8 md:p-12 relative flex flex-col justify-between h-full">
+                            <span class="absolute top-6 right-8 text-6xl font-serif text-glam-gold/10 pointer-events-none">“</span>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-1 text-glam-gold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-lg md:text-xl font-serif italic text-white leading-relaxed font-light">
+                                    "Kopi Mantan dan Espresso-nya memiliki kompleksitas aroma yang luar biasa seimbang. Estetika dekorasi yang benar-benar glamour!"
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-4 mt-8 pt-6 border-t border-dusty-800">
+                                <div class="w-12 h-12 rounded-full bg-dusty-700 flex items-center justify-center text-white font-bold font-serif text-lg border border-glam-gold">
+                                    R
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Rian Gumilar</h4>
+                                    <span class="text-xs text-dusty-400">Coffee Connoisseur • Singaparna</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-center space-x-4 mt-8">
+                    <button onclick="slidePrev()" class="w-11 h-11 rounded-full bg-dusty-800 hover:bg-dusty-700 border border-dusty-700 hover:border-glam-gold text-slate-200 transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="slideNext()" class="w-11 h-11 rounded-full bg-dusty-800 hover:bg-dusty-700 border border-dusty-700 hover:border-glam-gold text-slate-200 transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback & Review Form Section -->
+    <section class="py-24 bg-dusty-950 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-dusty-900 border border-dusty-800 rounded-3xl p-8 sm:p-12 shadow-2xl relative">
+                <!-- Deco Elements -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-glam-gold/5 rounded-bl-full pointer-events-none"></div>
+                
+                <div class="text-center max-w-lg mx-auto mb-10 space-y-3">
+                    <span class="text-xs font-semibold text-glam-gold uppercase tracking-widest">Ruang Aspirasi</span>
+                    <h2 class="text-3xl font-serif font-bold text-white">Berikan Ulasan & Saran</h2>
+                    <p class="text-dusty-300 font-light text-sm">Bagikan pengalaman berharga Anda selama berkunjung ke Kedai Kopi kami.</p>
+                </div>
+
+                <!-- Live Feedback Form -->
+                <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="review-name" class="block text-xs font-semibold uppercase tracking-wider text-dusty-200">Nama Anda *</label>
+                            <input type="text" id="review-name" required placeholder="Masukkan nama panggilan..." 
+                                   class="w-full bg-dusty-950 border border-dusty-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-glam-gold focus:ring-1 focus:ring-glam-gold transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-dusty-200">Rating Penilaian *</label>
+                            <div class="flex items-center space-x-2 py-2">
+                                <input type="hidden" id="review-rating" value="5">
+                                <div class="flex space-x-1" id="star-rating-container">
+                                    <button type="button" onclick="setRating(1)" class="text-xl text-glam-gold focus:outline-none transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(2)" class="text-xl text-glam-gold focus:outline-none transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(3)" class="text-xl text-glam-gold focus:outline-none transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(4)" class="text-xl text-glam-gold focus:outline-none transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(5)" class="text-xl text-glam-gold focus:outline-none transition-transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                                </div>
+                                <span class="text-xs text-dusty-300 ml-2" id="rating-label">(5 / 5) Sempurna</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="review-msg" class="block text-xs font-semibold uppercase tracking-wider text-dusty-200">Pesan Ulasan / Kritik & Saran *</label>
+                        <textarea id="review-msg" rows="4" required placeholder="Ceritakan bagaimana hidangan atau pelayanan kami..." 
+                                  class="w-full bg-dusty-950 border border-dusty-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-glam-gold focus:ring-1 focus:ring-glam-gold transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-glam-gold to-glam-golddark text-dusty-950 font-bold uppercase tracking-wider text-xs rounded-xl hover:scale-[1.01] hover:shadow-lg hover:shadow-glam-gold/20 transition-all duration-300">
+                        Kirim Ulasan Virtual
+                    </button>
+                </form>
+
+                <!-- Status Toast/Success Message -->
+                <div id="form-success-toast" class="hidden mt-6 p-4 bg-green-950/50 border border-green-500/50 rounded-xl text-green-300 text-sm flex items-center space-x-3 justify-center animate-fade-in">
+                    <i class="fa-solid fa-circle-check text-lg"></i>
+                    <span>Terima kasih! Ulasan Anda berhasil dipublikasikan di bawah secara virtual.</span>
+                </div>
+            </div>
+
+            <!-- Virtual Wall of Feedback (Show live submitted feedbacks) -->
+            <div class="mt-12 space-y-4">
+                <h4 class="font-serif font-bold text-lg text-white mb-6 flex items-center space-x-2">
+                    <i class="fa-solid fa-comments text-glam-gold"></i>
+                    <span>Ulasan Pengunjung Baru-Baru Ini</span>
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="virtual-reviews-wall">
+                    <!-- Dynamic client-side reviews will spawn here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="py-24 bg-dusty-900 border-t border-glam-gold/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16">
+            
+            <!-- Contact Info Panel -->
+            <div class="lg:col-span-5 space-y-8">
+                <div class="space-y-3">
+                    <span class="text-sm font-semibold text-glam-gold uppercase tracking-widest">Kunjungi Kami</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Informasi & Alamat</h2>
+                    <p class="text-dusty-300 font-light text-sm leading-relaxed">
+                        Kami sangat senang menyambut Anda langsung di outlet fisik kami di Kota Tasikmalaya. Temukan lokasi yang tepat dan hubungi kami jika ada pertanyaan.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-glam-gold/10 border border-glam-gold/30 flex items-center justify-center flex-shrink-0 text-glam-gold">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white">Alamat Kedai</h4>
+                            <p class="text-sm text-dusty-300">Jl. KHZ. Mustofa, Kota Tasikmalaya, Jawa Barat, Indonesia</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-glam-gold/10 border border-glam-gold/30 flex items-center justify-center flex-shrink-0 text-glam-gold">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white">Jam Operasional</h4>
+                            <p class="text-sm text-dusty-300">Setiap Hari : 09:00 - 23:00 WIB</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-glam-gold/10 border border-glam-gold/30 flex items-center justify-center flex-shrink-0 text-glam-gold">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white">Kontak Layanan</h4>
+                            <p class="text-sm text-dusty-300">halo@kedaikopitasik.com</p>
+                            <p class="text-sm text-dusty-300">+62 812-3456-7890</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stylized Maps Container -->
+            <div class="lg:col-span-7">
+                <div class="relative w-full h-[400px] rounded-3xl overflow-hidden border border-dusty-800 shadow-2xl">
+                    <!-- Interactive Styled Map Embedding representing Kota Tasikmalaya -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1m3!1d126606.3371971775!2d108.15024765!3d-7.3486167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e615418b32111d9%3A0x301e72e1261d710!2sTasikmalaya%2C%20Tasikmalaya%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                        class="absolute inset-0 w-full h-full border-0 grayscale invert contrast-125 opacity-80 hover:opacity-100 transition duration-500" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Footer -->
+    <footer class="bg-dusty-950 border-t border-dusty-900 py-16 relative">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            
+            <!-- About Brand -->
+            <div class="md:col-span-2 space-y-6">
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full border border-glam-gold flex items-center justify-center bg-dusty-800">
+                        <i class="fa-solid fa-mug-hot text-glam-gold text-lg"></i>
+                    </div>
+                    <span class="font-serif text-xl font-bold tracking-wider text-glow text-glam-gold">KEDAI KOPI</span>
+                </a>
+                <p class="text-dusty-400 font-light text-sm max-w-sm leading-relaxed">
+                    Kedai Kopi premium di Kota Tasikmalaya dengan cita rasa bintang lima dan atmosfer modern glam yang mewah namun tetap hangat.
+                </p>
+                <!-- Social media icons -->
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-dusty-900 hover:bg-glam-gold border border-dusty-800 hover:border-glam-gold text-slate-300 hover:text-dusty-950 flex items-center justify-center transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-dusty-900 hover:bg-glam-gold border border-dusty-800 hover:border-glam-gold text-slate-300 hover:text-dusty-950 flex items-center justify-center transition-all duration-300">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-dusty-900 hover:bg-glam-gold border border-dusty-800 hover:border-glam-gold text-slate-300 hover:text-dusty-950 flex items-center justify-center transition-all duration-300">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Link Fast Navigator -->
+            <div class="space-y-4">
+                <h4 class="font-serif font-bold text-white tracking-wider">Navigasi Cepat</h4>
+                <ul class="space-y-2 text-sm text-dusty-400">
+                    <li><a href="#hero" class="hover:text-glam-gold transition-colors">Utama</a></li>
+                    <li><a href="#about" class="hover:text-glam-gold transition-colors">Tentang Kami</a></li>
+                    <li><a href="#menu" class="hover:text-glam-gold transition-colors">Menu Pilihan</a></li>
+                    <li><a href="#testimonial" class="hover:text-glam-gold transition-colors">Ulasan Tamu</a></li>
+                </ul>
+            </div>
+
+            <!-- Subscribe Area -->
+            <div class="space-y-4">
+                <h4 class="font-serif font-bold text-white tracking-wider">Berlangganan Promo</h4>
+                <p class="text-xs text-dusty-400">Dapatkan update spesial voucher diskon mingguan dari barista kami.</p>
+                <div class="flex flex-col space-y-2">
+                    <input type="email" placeholder="Alamat email Anda..." class="bg-dusty-900 border border-dusty-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-glam-gold">
+                    <button class="py-2.5 bg-dusty-800 hover:bg-glam-gold text-slate-200 hover:text-dusty-950 border border-dusty-700 hover:border-glam-gold font-bold text-[10px] uppercase tracking-wider rounded-lg transition-all duration-300">Gabung</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-dusty-900/80 text-center text-xs text-dusty-400 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 AQUEST TECH. Semua Hak Dilindungi.</p>
+            <p class="font-light">Design with <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i> by Professional Frontend Team</p>
+        </div>
+    </footer>
+
+    <!-- Side Cart Drawer Overlay -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-dusty-950/70 backdrop-blur-sm pointer-events-none opacity-0 transition-opacity duration-300 flex justify-end">
+        <!-- Drawer Container -->
+        <div id="cart-content-box" class="w-full max-w-md bg-dusty-900 border-l border-glam-gold/20 h-full shadow-2xl p-6 flex flex-col justify-between translate-x-full transition-transform duration-300 pointer-events-auto">
+            
+            <!-- Drawer Header -->
+            <div class="flex justify-between items-center border-b border-dusty-800 pb-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-basket-shopping text-glam-gold text-lg"></i>
+                    <h3 class="font-serif font-bold text-lg text-white">Keranjang Belanja</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="text-dusty-300 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List (Scrollable Area) -->
+            <div class="flex-1 overflow-y-auto py-4 space-y-4" id="cart-items-container">
+                <!-- Fallback empty state -->
+                <div class="text-center py-12 space-y-4" id="cart-empty-state">
+                    <i class="fa-solid fa-mug-hot text-4xl text-dusty-700"></i>
+                    <p class="text-sm text-dusty-400">Keranjang masih kosong. Pilih menu favorit Anda!</p>
+                </div>
+            </div>
+
+            <!-- Drawer Footer and WhatsApp Checkout Action -->
+            <div class="border-t border-dusty-800 pt-4 space-y-4">
+                <div class="flex justify-between items-center text-sm font-semibold text-white">
+                    <span>Total Pembayaran</span>
+                    <span id="cart-grand-total" class="text-lg text-glam-gold">Rp 0</span>
+                </div>
+                
+                <div class="space-y-2">
+                    <button onclick="checkoutToWhatsapp()" class="w-full py-4 bg-gradient-to-r from-glam-gold to-glam-golddark text-dusty-950 font-bold uppercase tracking-wider text-xs rounded-xl hover:scale-[1.01] transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Checkout via Admin WhatsApp</span>
+                    </button>
+                    <button onclick="clearCart()" class="w-full py-2.5 bg-dusty-800/50 hover:bg-dusty-800 text-dusty-300 text-xs font-semibold rounded-lg transition-colors">
+                        Kosongkan Keranjang
+                    </button>
+                </div>
+                <p class="text-[10px] text-center text-dusty-400">Pesanan dikonfirmasi oleh admin kami untuk pengantaran / pengambilan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Action Button (FAB) -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Kedai%20Kopi%20Tasikmalaya,%20saya%20tertarik%20ingin%20bertanya%20seputar%20menu..." 
+       target="_blank" 
+       class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-500 hover:scale-110 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:shadow-emerald-600/50 transition-all duration-300 group">
+        <span class="absolute right-16 bg-dusty-950 border border-glam-gold/30 text-xs text-glam-gold font-medium py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md">
+            Butuh bantuan? Chat kami
+        </span>
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Toast Notification Message (Replaces native alerts) -->
+    <div id="toast-notif" class="fixed bottom-6 left-6 z-50 bg-dusty-950 border border-glam-gold text-slate-100 px-5 py-3 rounded-xl shadow-2xl opacity-0 transform translate-y-10 transition-all duration-300 pointer-events-none flex items-center space-x-3">
+        <div class="w-2 h-2 rounded-full bg-glam-gold animate-ping"></div>
+        <span id="toast-notif-message" class="text-xs font-medium">Item ditambahkan ke keranjang!</span>
+    </div>
+
+    <!-- Custom JavaScript Application -->
+    <script>
+        // Database & Configuration Object
+        const coffeeProducts = [
+            {
+                id: 'p1',
+                name: 'Robusta Coffee',
+                price: 50000,
+                category: 'classic',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400',
+                description: 'Biji robusta lokal Tasikmalaya dengan cita rasa pekat dan keasaman rendah yang menggugah.'
+            },
+            {
+                id: 'p2',
+                name: 'Espreso Double Shot',
+                price: 35000,
+                category: 'classic',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400',
+                description: 'Ekstraksi murni biji kopi arabika pilihan dengan kekentalan dan crema keemasan yang sempurna.'
+            },
+            {
+                id: 'p3',
+                name: 'Javanese Coffee Coziness',
+                price: 75000,
+                category: 'signature',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400',
+                description: 'Kopi susu gula aren khas Jawa Barat dengan racikan krim mewah nan manis bertekstur lembut.'
+            },
+            {
+                id: 'p4',
+                name: 'Kopi Kenangan Senja',
+                price: 45000,
+                category: 'signature',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400',
+                description: 'Espresso blend legendaris yang manis gurih, dirancang khusus untuk bernostalgia di kala sore.'
+            },
+            {
+                id: 'p5',
+                name: 'Kopi Mantan Pahit Manis',
+                price: 40000,
+                category: 'signature',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400',
+                description: 'Sentuhan pahit kopi berkelas dengan aftertaste coklat manis yang pas di lidah.'
+            },
+            {
+                id: 'p6',
+                name: 'Americano Klasik Es',
+                price: 38000,
+                category: 'classic',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400',
+                description: 'Double shot espresso murni yang diencerkan dengan es batu segar yang menyegarkan pagi hari Anda.'
+            }
+        ];
+
+        // Global State Variables
+        let shoppingCart = [];
+        let virtualReviews = [
+            { name: 'Anggel', rating: 5, message: 'Halaman Cafe Nya Sagat mengesankan', date: 'Maret 2026' }
+        ];
+        let currentSlide = 0;
+
+        // On Load Initializer
+        window.onload = function() {
+            renderMenu('all');
+            renderVirtualReviews();
+            initializeChart();
+            setupIntersectionObserver();
+            setupHeaderScrollEffect();
+        };
+
+        // Header scroll effect & responsive mobile menu trigger
+        function setupHeaderScrollEffect() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2', 'bg-dusty-950/95', 'shadow-lg');
+                    navbar.classList.remove('py-4', 'bg-dusty-900/80');
+                } else {
+                    navbar.classList.remove('py-2', 'bg-dusty-950/95', 'shadow-lg');
+                    navbar.classList.add('py-4', 'bg-dusty-900/80');
+                }
+            });
+
+            // Mobile menu toggling
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Render Menu Catalog Cards with fallbacks
+        function renderMenu(category) {
+            const menuGrid = document.getElementById('menu-grid');
+            menuGrid.innerHTML = '';
+
+            const filteredProducts = category === 'all' 
+                ? coffeeProducts 
+                : coffeeProducts.filter(p => p.category === category);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "bg-dusty-900 border border-dusty-800 rounded-3xl overflow-hidden group hover:border-glam-gold/40 transition-all duration-300 transform hover:translate-y-[-4px] flex flex-col justify-between";
+                card.innerHTML = `
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dusty-950 to-transparent z-10 opacity-70 group-hover:opacity-40 transition-opacity"></div>
+                        <img src="${product.image}" 
+                             alt="${product.name}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/400x300/1e2836/dfc49c?text=Premium+Kopi'">
+                        <span class="absolute top-4 right-4 z-20 px-3 py-1 text-[10px] uppercase font-semibold tracking-wider bg-dusty-950 border border-glam-gold/40 text-glam-gold rounded-full">
+                            ${product.category === 'signature' ? 'Best Seller' : 'Klasik'}
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="font-serif font-bold text-xl text-white group-hover:text-glam-gold transition-colors">${product.name}</h3>
+                            <p class="text-xs text-dusty-300 font-light leading-relaxed line-clamp-2">${product.description}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-dusty-800">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] uppercase tracking-wider text-dusty-400">Harga Eksklusif</span>
+                                <span class="font-bold text-lg text-glam-gold">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            </div>
+                            <button onclick="addToCart('${product.id}')" class="px-5 py-2.5 bg-dusty-800 hover:bg-glam-gold border border-dusty-700 hover:border-glam-gold text-slate-200 hover:text-dusty-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all duration-300 flex items-center space-x-2">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Pesan</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                menuGrid.appendChild(card);
+            });
+        }
+
+        // Filter tabs interactive styling
+        function filterMenu(category) {
+            renderMenu(category);
+            const tabs = ['all', 'signature', 'classic'];
+            tabs.forEach(tab => {
+                const button = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    button.className = "px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-glam-gold bg-glam-gold text-dusty-950 transition-all duration-300";
+                } else {
+                    button.className = "px-6 py-2 rounded-full text-xs font-semibold tracking-wider uppercase border border-dusty-800 text-dusty-300 hover:border-glam-gold/50 hover:text-white transition-all duration-300";
+                }
+            });
+        }
+
+        // Client-side Shopping Cart Logic
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const contentBox = document.getElementById('cart-content-box');
+            
+            if (drawer.classList.contains('opacity-0')) {
+                drawer.classList.remove('opacity-0', 'pointer-events-none');
+                drawer.classList.add('opacity-100');
+                contentBox.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('opacity-0', 'pointer-events-none');
+                drawer.classList.remove('opacity-100');
+                contentBox.classList.add('translate-x-full');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = coffeeProducts.find(p => p.id === productId);
+            const existingItem = shoppingCart.find(item => item.product.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                shoppingCart.push({ product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" dimasukkan ke keranjang`);
+        }
+
+        function removeFromCart(productId) {
+            shoppingCart = shoppingCart.filter(item => item.product.id !== productId);
+            updateCartUI();
+            showToast("Item dihapus dari keranjang");
+        }
+
+        function adjustQuantity(productId, amount) {
+            const item = shoppingCart.find(item => item.product.id === productId);
+            if (item) {
+                item.quantity += amount;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function clearCart() {
+            shoppingCart = [];
+            updateCartUI();
+            showToast("Keranjang dibersihkan");
+        }
+
+        function updateCartUI() {
+            const countBadge = document.getElementById('cart-count');
+            const cartContainer = document.getElementById('cart-items-container');
+            const grandTotalEl = document.getElementById('cart-grand-total');
+            const emptyState = document.getElementById('cart-empty-state');
+
+            // Total Quantity Count
+            const totalCount = shoppingCart.reduce((acc, curr) => acc + curr.quantity, 0);
+            countBadge.innerText = totalCount;
+
+            // Render List Items
+            cartContainer.innerHTML = '';
+            let grandTotal = 0;
+
+            if (shoppingCart.length === 0) {
+                cartContainer.appendChild(emptyState);
+                grandTotalEl.innerText = "Rp 0";
+                return;
+            }
+
+            shoppingCart.forEach(item => {
+                const itemTotal = item.product.price * item.quantity;
+                grandTotal += itemTotal;
+
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between p-3 bg-dusty-950 rounded-2xl border border-dusty-800 space-x-3";
+                row.innerHTML = `
+                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-dusty-900 flex-shrink-0">
+                        <img src="${item.product.image}" alt="${item.product.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/1e2836/dfc49c?text=Kopi'">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-serif font-bold text-sm text-white truncate">${item.product.name}</h4>
+                        <p class="text-xs text-glam-gold">Rp ${item.product.price.toLocaleString('id-ID')}</p>
+                    </div>
+                    <!-- Counter Controls -->
+                    <div class="flex items-center space-x-2 bg-dusty-800 rounded-lg p-1 border border-dusty-700">
+                        <button onclick="adjustQuantity('${item.product.id}', -1)" class="w-6 h-6 text-xs text-dusty-300 hover:text-white flex items-center justify-center">-</button>
+                        <span class="text-xs font-bold text-white px-1">${item.quantity}</span>
+                        <button onclick="adjustQuantity('${item.product.id}', 1)" class="w-6 h-6 text-xs text-dusty-300 hover:text-white flex items-center justify-center">+</button>
+                    </div>
+                    <!-- Delete button -->
+                    <button onclick="removeFromCart('${item.product.id}')" class="text-dusty-400 hover:text-red-400 transition-colors p-1">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                `;
+                cartContainer.appendChild(row);
+            });
+
+            grandTotalEl.innerText = "Rp " + grandTotal.toLocaleString('id-ID');
+        }
+
+        // Checkout order format to Admin WhatsApp directly
+        function checkoutToWhatsapp() {
+            if (shoppingCart.length === 0) {
+                showToast("Keranjang Anda masih kosong!");
+                return;
+            }
+
+            let orderDetails = "Halo Admin Kedai Kopi Tasikmalaya, saya ingin memesan menu-menu berikut:\n\n";
+            let totalPay = 0;
+
+            shoppingCart.forEach((item, index) => {
+                const sub = item.product.price * item.quantity;
+                totalPay += sub;
+                orderDetails += `${index + 1}. ${item.product.name} [x${item.quantity}] - Rp ${sub.toLocaleString('id-ID')}\n`;
+            });
+
+            orderDetails += `\n*Total Pembayaran:* Rp ${totalPay.toLocaleString('id-ID')}`;
+            orderDetails += `\n\n_Mohon bantu proses pesanan saya. Terima kasih!_`;
+
+            const encodedMsg = encodeURIComponent(orderDetails);
+            const waUrl = `https://wa.me/6281234567890?text=${encodedMsg}`;
+
+            // Redirect client
+            window.open(waUrl, '_blank');
+        }
+
+        // Custom notification system
+        function showToast(message) {
+            const toast = document.getElementById('toast-notif');
+            const toastMsg = document.getElementById('toast-notif-message');
+            toastMsg.innerText = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // Dynamic Testimonial Carousel Slides
+        function slideNext() {
+            const slider = document.getElementById('testimonial-slider');
+            currentSlide = (currentSlide + 1) % 2; // total slides = 2
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function slidePrev() {
+            const slider = document.getElementById('testimonial-slider');
+            currentSlide = (currentSlide - 1 + 2) % 2;
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Star Rating selector logic for review form
+        function setRating(val) {
+            document.getElementById('review-rating').value = val;
+            const starContainer = document.getElementById('star-rating-container');
+            const label = document.getElementById('rating-label');
+            const stars = starContainer.querySelectorAll('button i');
+
+            stars.forEach((star, idx) => {
+                if (idx < val) {
+                    star.className = "fa-solid fa-star text-glam-gold";
+                } else {
+                    star.className = "fa-regular fa-star text-dusty-500";
+                }
+            });
+
+            const texts = ["Sangat Kecewa", "Kurang Memuaskan", "Cukup Baik", "Sangat Puas", "Sempurna"];
+            label.innerText = `(${val} / 5) ${texts[val - 1]}`;
+        }
+
+        // Handle Interactive Customer Reviews / Feedback Form
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+
+            const nameInput = document.getElementById('review-name');
+            const msgInput = document.getElementById('review-msg');
+            const ratingInput = document.getElementById('review-rating');
+
+            const newReview = {
+                name: nameInput.value,
+                rating: parseInt(ratingInput.value),
+                message: msgInput.value,
+                date: 'Hari Ini'
+            };
+
+            // Prepend new review virtual list
+            virtualReviews.unshift(newReview);
+            renderVirtualReviews();
+
+            // Show Feedback success state
+            const successToast = document.getElementById('form-success-toast');
+            successToast.classList.remove('hidden');
+
+            // Reset inputs
+            nameInput.value = '';
+            msgInput.value = '';
+            setRating(5);
+
+            setTimeout(() => {
+                successToast.classList.add('hidden');
+            }, 5000);
+        }
+
+        function renderVirtualReviews() {
+            const wall = document.getElementById('virtual-reviews-wall');
+            wall.innerHTML = '';
+
+            virtualReviews.forEach(review => {
+                const rBox = document.createElement('div');
+                rBox.className = "p-5 bg-dusty-900 border border-dusty-800 rounded-2xl space-y-3 shadow-md animate-fade-in";
+                
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= review.rating) {
+                        starsHTML += '<i class="fa-solid fa-star text-glam-gold text-xs"></i>';
+                    } else {
+                        starsHTML += '<i class="fa-regular fa-star text-dusty-600 text-xs"></i>';
+                    }
+                }
+
+                rBox.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-white text-sm">${review.name}</span>
+                        <span class="text-[10px] text-dusty-400 font-light">${review.date}</span>
+                    </div>
+                    <div class="flex space-x-1">${starsHTML}</div>
+                    <p class="text-xs text-dusty-200 italic font-light">"${review.message}"</p>
+                `;
+                wall.appendChild(rBox);
+            });
+        }
+
+        // Initialize positive performance graph (Chart.js)
+        function initializeChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            // Custom modern glam gradient colors
+            const dustyGradient = ctx.createLinearGradient(0, 0, 0, 300);
+            dustyGradient.addColorStop(0, 'rgba(223, 196, 156, 0.4)');
+            dustyGradient.addColorStop(1, 'rgba(30, 40, 54, 0.1)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+                    datasets: [{
+                        label: 'Pengunjung Bulanan (Ribu)',
+                        data: [12, 19, 25, 32, 45, 58], // Constant positive trend
+                        borderColor: '#dfc49c', // Glam Gold
+                        backgroundColor: dustyGradient,
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#dfc49c',
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#b7ccd3',
+                                font: {
+                                    family: 'Inter',
+                                    size: 11
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: {
+                                color: 'rgba(223, 196, 156, 0.05)'
+                            },
+                            ticks: {
+                                color: '#b7ccd3',
+                                font: {
+                                    family: 'Inter',
+                                    size: 10
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#b7ccd3',
+                                font: {
+                                    family: 'Inter',
+                                    size: 10
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Scroll reveal animation utility
+        function setupIntersectionObserver() {
+            const observerOptions = {
+                root: null,
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+    </script>
+</body>
+</html>
